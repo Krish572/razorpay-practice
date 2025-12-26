@@ -1,4 +1,5 @@
 import axios from "axios";
+import {BrowserRouter, Route, Routes, useLocation, useSearchParams} from "react-router-dom"
 
 const products = [{
     id: 1,
@@ -16,7 +17,29 @@ const products = [{
 function App() {
   return (
     <>
-      <Product/>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Product/>}/>
+          <Route path="/paymentSuccess" element={<PaymentSuccessPage/>}/>
+        </Routes>
+      </BrowserRouter>
+    </>
+  )
+}
+
+function PaymentSuccessPage(){
+  const [searchParams] = useSearchParams();
+  const reference = searchParams.get("reference");
+  return (
+    <>
+      {
+        reference && (
+          <>
+            <h1>Payment Success</h1>
+            <span>Payment ID : <strong>{reference}</strong></span>
+          </>
+        )
+      }
     </>
   )
 }
